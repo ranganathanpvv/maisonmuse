@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+
+:root {
+  /* Color Palette - Maison Muse Soft Blush Theme */
+  --blush: #FBE3E6;
+  --blush-swatch: #FBE366; /* Reference label code */
+  --ivory: #FFF9F7;
+  --dusty-rose: #E8C6C9;
+  --champagne-gold: #DBB48C;
+  --rose-brown: #684F4F;
+  
+  /* Interface Tokens */
+  --text-primary: #292020;
+  --text-secondary: #746565;
+  --white: #FFFFFF;
+  --border-soft: #F0DEDD;
+  
+  /* Shadows & Depth */
+  --shadow-soft: 0 8px 25px rgba(104, 79, 79, 0.10);
+  --shadow-hover: 0 16px 35px rgba(104, 79, 79, 0.18);
+  
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+  
+  /* Layout Spacing & Header Height */
+  --header-height-mobile: 70px;
+  --header-height-desktop: 110px;
+  --max-content-width: 1440px;
+  --border-radius-card: 18px;
+}

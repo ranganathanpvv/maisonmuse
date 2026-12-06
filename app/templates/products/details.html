@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | Maison Muse{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+<style>
+  .details-breadcrumb { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem; font-size:.85rem; color:var(--text-secondary); }
+  .product-details-section .main-image-container img { display:block; aspect-ratio:1; object-fit:contain; background:var(--ivory); }
+  .details-thumbnails { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
+  .details-thumbnail { width:72px; padding:3px; border:1px solid var(--border-soft); border-radius:10px; background:var(--white); cursor:pointer; }
+  .details-thumbnail[aria-pressed="true"] { border-color:var(--rose-brown); }
+  .details-thumbnail img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:7px; }
+  .details-badges { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem; }
+  .details-stock { margin-top:1rem; font-weight:500; }
+  .details-stock.available { color:#386345; }
+  .details-stock.unavailable { color:var(--rose-brown); }
+  .product-details-section .product-actions-wrap { flex-wrap:wrap; }
+  .product-details-section .quantity-selector { flex-shrink:0; }
+  .product-details-section .add-to-cart-btn { flex:1 1 180px; width:auto; }
+  .product-details-section button:disabled { opacity:.5; cursor:not-allowed; }
+  .details-related .section-header { margin-bottom:1.5rem; }
+  .details-related .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+  @media(max-width:767px) {
+    .product-details-section .details-title { font-size:1.75rem; }
+    .product-details-section .product-details-layout { gap:1.5rem; }
+    .details-related .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<section class="section-padding product-details-section">
+  <nav class="container" aria-label="Breadcrumb">
+    <div class="details-breadcrumb">
+      {% for crumb in breadcrumbs %}
+        {% if not loop.first %}<span aria-hidden="true">/</span>{% endif %}
+        {% if crumb.type == 'home' %}<a href="{{ url_for('main.index') }}">{{ crumb.label }}</a>
+        {% elif crumb.type == 'shop' %}<a href="{{ url_for('products.listing') }}">{{ crumb.label }}</a>
+        {% elif crumb.type == 'category' %}<a href="{{ url_for('products.listing', category=crumb.slug) }}">{{ crumb.label }}</a>
+        {% else %}<span aria-current="page">{{ crumb.label }}</span>{% endif %}
+      {% endfor %}
+    </div>
+  </nav>
+  <div class="container product-details-layout">
+    <div class="product-gallery">
+      <div class="main-image-container">
+        {% if product.primary_image_path %}
+        <img id="mainProductImg" src="{{ url_for('static', filename=product.primary_image_path) }}" alt="{{ product.image_details[0].alt_text or product.name }}">
+        {% else %}<p>Product image coming soon.</p>{% endif %}
+      </div>
+      {% if product.image_details|length > 1 %}
+      <div class="details-thumbnails" aria-label="Product images">
+        {% for image in product.image_details %}
+        <button type="button" class="details-thumbnail" aria-label="View image {{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-src="{{ url_for('static', filename=image.static_path) }}" data-alt="{{ image.alt_text or product.name }}">
+          <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.alt_text or product.name }}" loading="lazy">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="product-summary">
+      {% if badges %}<div class="details-badges">{% for badge in badges %}<span class="discount-tag">{{ badge }}</span>{% endfor %}</div>{% endif %}
+      <h1 class="details-title">{{ product.name }}</h1>
+      <div class="details-price">
+        <span class="price-current">₹{{ product.price }}</span>
+        {% if product.has_discount %}<span class="price-original">₹{{ product.original_price }}</span><span class="discount-tag">Save {{ product.discount_percentage }}%</span>{% endif %}
+      </div>
+      {% if product.description %}<p class="details-description">{{ product.description }}</p>{% endif %}
+      <p class="details-stock {{ 'available' if can_purchase else 'unavailable' }}">{{ product.stock_status }}</p>
+      <div class="product-actions-wrap">
+        <div class="quantity-selector">
+          <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease quantity" disabled>-</button>
+          <input type="number" id="itemQty" aria-label="Quantity" value="{{ 1 if can_purchase else 0 }}" min="{{ 1 if can_purchase else 0 }}" max="{{ max_quantity }}" readonly>
+          <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity" {% if max_quantity <= 1 %}disabled{% endif %}>+</button>
+        </div>
+        <button type="button" class="btn-primary btn-full add-to-cart-btn" id="addToCartBtn" data-id="{{ product.id }}" data-product-id="{{ product.id }}" {% if not can_purchase %}disabled{% endif %}>{{ 'Add to Cart' if can_purchase else 'Out of Stock' }}</button>
+      </div>
+      <div class="details-trust-list">
+        <div class="trust-line"><i data-lucide="truck"></i> Free Shipping on orders above ₹999</div>
+        <div class="trust-line"><i data-lucide="shield-check"></i> 100% Anti-Tarnish &amp; Hypoallergenic</div>
+        <div class="trust-line"><i data-lucide="rotate-ccw"></i> 7-Day Easy Return Policy</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% if related_products %}
+<section class="section-padding details-related">
+  <div class="container">
+    <div class="section-header text-center"><h2 class="section-title">You May Also Like</h2></div>
+    <div class="product-grid">
+      {% for product in related_products %}{% include 'components/product_card.html' %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+<script>
+(() => {
+  const mainImage = document.getElementById('mainProductImg');
+  const thumbnails = document.querySelectorAll('.details-thumbnail');
+  thumbnails.forEach(button => button.addEventListener('click', () => {
+    if (!mainImage) return;
+    mainImage.src = button.dataset.src;
+    mainImage.alt = button.dataset.alt;
+    thumbnails.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  }));
+  const quantity = document.getElementById('itemQty');
+  const minus = document.getElementById('qtyMinus');
+  const plus = document.getElementById('qtyPlus');
+  const min = Number(quantity.min);
+  const max = Number(quantity.max);
+  function updateQuantity(value) {
+    quantity.value = Math.max(min, Math.min(max, value));
+    minus.disabled = Number(quantity.value) <= min;
+    plus.disabled = Number(quantity.value) >= max;
+  }
+  minus.addEventListener('click', () => updateQuantity(Number(quantity.value) - 1));
+  plus.addEventListener('click', () => updateQuantity(Number(quantity.value) + 1));
+  updateQuantity(Number(quantity.value));
+})();
+</script>
+{% endblock %}

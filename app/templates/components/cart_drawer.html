@@ -1,0 +1,34 @@
+<!-- Cart Drawer Overlay -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- Slide-in Cart Drawer -->
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart Drawer">
+  <div class="cart-drawer-header">
+    <h3 class="cart-drawer-title">Shopping Cart (<span id="drawerCartCount">0</span>)</h3>
+    <button class="cart-drawer-close" id="closeCartBtn" aria-label="Close Cart Drawer">
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+
+  <div class="cart-drawer-body" id="cartDrawerBody">
+    <!-- Empty Cart State -->
+    <div class="cart-empty-state" id="cartEmptyState">
+      <i data-lucide="shopping-bag" class="empty-icon"></i>
+      <p>Your bag is currently empty.</p>
+      <a href="{{ url_for('products.listing') }}" class="btn-primary">Explore Products</a>
+    </div>
+
+    <!-- Items List Container (Populated via cart.js) -->
+    <div class="cart-items-list" id="cartItemsList"></div>
+  </div>
+
+  <div class="cart-drawer-footer" id="cartDrawerFooter">
+    <div class="cart-summary-row">
+      <span>Subtotal</span>
+      <span class="cart-subtotal-amount" id="cartSubtotal">₹0</span>
+    </div>
+    <p class="shipping-note">Taxes and shipping calculated at checkout.</p>
+    <a href="{{ url_for('cart.index') }}" class="btn-secondary btn-full">View Cart</a>
+    <a href="{{ url_for('checkout.index') }}" class="btn-primary btn-full">Proceed to Checkout</a>
+  </div>
+</aside>

@@ -1,0 +1,100 @@
+
+/* ==================================================
+   MAISON MUSE - GLOBAL LAYOUT
+   ================================================== */
+
+:root {
+  --page-gutter: 24px;
+  --section-spacing: 64px;
+  --header-scroll-offset: 140px;
+}
+
+/* Global Container */
+
+.container {
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Sticky Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--border-soft);
+  transition: transform 0.3s ease;
+}
+
+/* Scroll Position */
+
+html {
+  scroll-padding-top: var(--header-scroll-offset);
+}
+
+/* Main Page Content */
+
+.main-content {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(
+    100vh - var(--header-height-desktop) - 300px
+  );
+}
+
+/* Global Section Spacing */
+
+.section-padding {
+  padding-block: var(--section-spacing);
+}
+
+/* ==================================================
+   TABLET LAYOUT
+   ================================================== */
+
+@media (max-width: 1023px) {
+
+  :root {
+    --page-gutter: 20px;
+    --section-spacing: 48px;
+    --header-scroll-offset: 120px;
+  }
+
+}
+
+/* ==================================================
+   MOBILE LAYOUT
+   ================================================== */
+
+@media (max-width: 767px) {
+
+  :root {
+    --page-gutter: 16px;
+    --section-spacing: 32px;
+    --header-scroll-offset: 120px;
+  }
+
+  .main-content {
+    min-height: calc(
+      100vh - var(--header-height-mobile) - 300px
+    );
+  }
+
+}
+
+/* ==================================================
+   SMALL MOBILE LAYOUT
+   ================================================== */
+
+@media (max-width: 374px) {
+
+  :root {
+    --page-gutter: 12px;
+    --section-spacing: 28px;
+  }
+
+}

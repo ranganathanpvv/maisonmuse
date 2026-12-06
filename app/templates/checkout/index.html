@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | Maison Muse{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+  <div class="container checkout-layout">
+    <div class="checkout-form-col">
+      <h2>Shipping Address</h2>
+      <form class="checkout-form">
+        <div class="form-row">
+          <input type="text" placeholder="First Name" required>
+          <input type="text" placeholder="Last Name" required>
+        </div>
+        <input type="email" placeholder="Email Address" required>
+        <input type="text" placeholder="Street Address" required>
+        <div class="form-row">
+          <input type="text" placeholder="City" required>
+          <input type="text" placeholder="Pincode" required>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Place Order</button>
+      </form>
+    </div>
+    <div class="checkout-summary-col">
+      <h2>Order Summary</h2>
+      <div class="summary-row"><span>Pearl Blossom Earrings x 1</span><span>₹299</span></div>
+      <div class="summary-row total"><span>Total</span><span>₹299</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

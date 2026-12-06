@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} | Maison Muse{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+<style>
+.catalogue-filters { display: flex; flex-direction: column; gap: 1.25rem; }
+.catalogue-filters input[type=number], .catalogue-filters select, .sort-wrapper select { width: 100%; min-width: 0; padding: .6rem; border: 1px solid var(--border-soft); border-radius: 6px; background: var(--ivory); color: var(--text-primary); }
+.catalogue-filters .price-inputs { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: .4rem; }
+.catalogue-filters .filter-list label { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.catalogue-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.catalogue-filter-actions a { color: var(--rose-brown); text-decoration: underline; }
+.catalogue-filter-panel > summary { display: none; }
+.shop-content { min-width: 0; }
+.shop-toolbar { flex-wrap: wrap; gap: .75rem; }
+.sort-wrapper { display: flex; align-items: center; gap: .5rem; }
+.sort-wrapper label { white-space: nowrap; }
+.catalogue-empty { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; }
+.catalogue-empty p { margin: .75rem 0 1.5rem; }
+.catalogue-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 2rem 0; }
+.catalogue-pagination a, .catalogue-pagination span { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: .4rem .75rem; border: 1px solid var(--border-soft); border-radius: 6px; }
+.catalogue-pagination [aria-current=page] { background: var(--rose-brown); color: white; }
+.catalogue-pagination [aria-disabled=true] { opacity: .45; }
+@media (max-width: 1023px) {
+  .shop-layout > .shop-sidebar { display: block; }
+  .catalogue-filter-panel > summary { display: list-item; cursor: pointer; color: var(--rose-brown); padding: .75rem 0; }
+  .catalogue-filter-panel[open] > .catalogue-filters { padding-bottom: 1rem; }
+}
+</style>
+{% endblock %}
+{% block content %}
+{# Canonical query values: omit unset filters, preserve all active filters. #}
+{% set query = {} %}
+{% for key in ['category','collection','search','min_price','max_price','in_stock','new_arrivals','bestsellers','sort','per_page'] %}
+  {% set value = filters[key] %}
+  {% if value is not none and value != '' and (key not in ['new_arrivals','bestsellers'] or value) %}
+    {% set _ = query.update({key: value|string|lower if value is boolean else value}) %}
+  {% endif %}
+{% endfor %}
+{% macro hidden_fields(exclude) %}
+  {% for key, value in query.items() if key not in exclude %}
+    <input type="hidden" name="{{ key }}" value="{{ value }}">
+  {% endfor %}
+{% endmacro %}
+<section class="section-padding shop-header-section">
+  <div class="container text-center">
+    <h1 class="page-title">{{ page_title }}</h1>
+    <p class="page-subtitle">{{ page_description }}</p>
+  </div>
+</section>
+<section class="shop-main-section">
+  <div class="container shop-layout">
+    <aside class="shop-sidebar" aria-label="Product filters">
+      <details class="catalogue-filter-panel" id="catalogueFilters" open>
+        <summary>Filter products</summary>
+        <form class="catalogue-filters" method="get" action="{{ url_for('products.listing') }}">
+          {{ hidden_fields(['category','min_price','max_price','in_stock']) }}
+          <div class="filter-group">
+            <h3 class="filter-title">Category</h3>
+            <ul class="filter-list">
+              <li><label><input type="radio" name="category" value="" {% if not filters.category %}checked{% endif %}> All Products</label></li>
+              {% for category in categories %}
+              <li><label><input type="radio" name="category" value="{{ category.slug }}" {% if filters.category == category.slug %}checked{% endif %}> {{ category.name }}</label></li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="filter-group">
+            <h3 class="filter-title">Price Range (₹)</h3>
+            <div class="price-inputs">
+              <input type="number" name="min_price" aria-label="Minimum price in rupees" placeholder="Min" min="0" step="0.01" value="{{ filters.min_price if filters.min_price is not none else '' }}">
+              <span>–</span>
+              <input type="number" name="max_price" aria-label="Maximum price in rupees" placeholder="Max" min="0" step="0.01" value="{{ filters.max_price if filters.max_price is not none else '' }}">
+            </div>
+          </div>
+          <div class="filter-group">
+            <h3 class="filter-title">Availability</h3>
+            <select name="in_stock" aria-label="Availability">
+              <option value="" {% if filters.in_stock is none %}selected{% endif %}>All products</option>
+              <option value="true" {% if filters.in_stock is sameas true %}selected{% endif %}>In stock</option>
+              <option value="false" {% if filters.in_stock is sameas false %}selected{% endif %}>Out of stock</option>
+            </select>
+          </div>
+          <div class="catalogue-filter-actions">
+            <button class="btn-primary" type="submit">Apply Filters</button>
+            <a href="{{ url_for('products.listing') }}">Clear All</a>
+          </div>
+        </form>
+      </details>
+    </aside>
+    <div class="shop-content">
+      <div class="shop-toolbar">
+        <span class="product-count">{% if total_products %}Showing {{ pagination.start_item }}–{{ pagination.end_item }} of {{ total_products }} products{% else %}0 products{% endif %}</span>
+        <form class="sort-wrapper" method="get" action="{{ url_for('products.listing') }}">
+          {{ hidden_fields(['sort']) }}
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect" name="sort" onchange="this.form.submit()">
+            {% for value, label in sort_options.items() %}
+              <option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <noscript><button type="submit">Sort</button></noscript>
+        </form>
+      </div>
+      <div class="product-grid shop-grid">
+        {% for product in products %}
+          {% include 'components/product_card.html' %}
+        {% else %}
+          <div class="catalogue-empty">
+            <h2>No products found</h2>
+            <p>{% if has_active_filters %}Try changing your filters or search term.{% else %}Our collection will be available soon.{% endif %}</p>
+            <a class="btn-primary" href="{{ url_for('products.listing') }}">Shop All</a>
+          </div>
+        {% endfor %}
+      </div>
+      {% if pagination.total_pages > 1 %}
+      <nav class="catalogue-pagination" aria-label="Product pages">
+        {% if pagination.has_previous %}<a href="{{ url_for('products.listing', page=pagination.previous_page, **query) }}">Previous</a>{% else %}<span aria-disabled="true">Previous</span>{% endif %}
+        {% for number in pagination.page_numbers %}
+          {% if number == pagination.page %}<span aria-current="page">{{ number }}</span>{% else %}<a href="{{ url_for('products.listing', page=number, **query) }}">{{ number }}</a>{% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}<a href="{{ url_for('products.listing', page=pagination.next_page, **query) }}">Next</a>{% else %}<span aria-disabled="true">Next</span>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+  (() => {
+    const panel = document.getElementById('catalogueFilters');
+    if (!panel) return;
+    const mobile = window.matchMedia('(max-width: 1023px)');
+    const sync = () => { panel.open = !mobile.matches; };
+    sync();
+    mobile.addEventListener('change', sync);
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,944 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Bag | Maison Muse{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ==========================================
+     MAISON MUSE - SHOPPING BAG
+     ========================================== */
+
+  .mm-cart-page {
+    --cart-border: #eadfda;
+    --cart-accent: #684f4f;
+    --cart-muted: #746565;
+  }
+
+  .mm-cart-page .page-title {
+    margin-bottom: 12px;
+  }
+
+  .mm-cart-page .cart-page-subtitle {
+    text-align: center;
+    color: var(--cart-muted);
+    margin-bottom: 36px;
+    font-size: .9rem;
+  }
+
+  .mm-cart-page .cart-page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 40px;
+  }
+
+  .mm-cart-page .cart-page-items {
+    min-width: 0;
+  }
+
+  /* CART TABLE */
+
+  .mm-cart-page .cart-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .mm-cart-page .cart-table th {
+    text-align: left;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--cart-border);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    color: var(--cart-muted);
+  }
+
+  .mm-cart-page .cart-table td {
+    padding: 24px 12px;
+    border-bottom: 1px solid var(--cart-border);
+    vertical-align: middle;
+  }
+
+  .mm-cart-page .cart-table th:last-child,
+  .mm-cart-page .cart-table td:last-child {
+    text-align: right;
+  }
+
+  .mm-cart-page .cart-product-cell {
+    min-width: 0;
+  }
+
+  .mm-cart-page .cart-product {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .mm-cart-page .cart-product-image {
+    width: 90px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f7ece8;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .mm-cart-page .cart-product-info {
+    min-width: 0;
+  }
+
+  .mm-cart-page .cart-product-name {
+    display: block;
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--cart-accent);
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .mm-cart-page .cart-unit-price {
+    font-size: .85rem;
+    color: var(--cart-accent);
+  }
+
+  .mm-cart-page .cart-original-price {
+    font-size: .8rem;
+    color: var(--cart-muted);
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+
+  /* QUANTITY CONTROLS */
+
+  .mm-cart-page .cart-quantity {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--cart-border);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .mm-cart-page .cart-quantity button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: var(--cart-accent);
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .mm-cart-page .cart-quantity-value {
+    min-width: 28px;
+    text-align: center;
+    font-size: .85rem;
+  }
+
+  .mm-cart-page button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+  }
+
+  .mm-cart-page .cart-remove {
+    display: block;
+    border: 0;
+    background: transparent;
+    color: var(--cart-muted);
+    font-size: .75rem;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 10px;
+    padding: 0;
+  }
+
+  .mm-cart-page .cart-line-total {
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--cart-accent);
+  }
+
+  .mm-cart-page .cart-warning {
+    color: #a33e3e;
+    font-size: .75rem;
+    margin-top: 8px;
+  }
+
+  /* ORDER SUMMARY */
+
+  .mm-cart-page .cart-page-summary {
+    padding: 28px;
+    border: 1px solid var(--cart-border);
+    border-radius: 12px;
+    background: #fffaf8;
+  }
+
+  .mm-cart-page .cart-page-summary h3 {
+    margin-bottom: 24px;
+    color: var(--cart-accent);
+  }
+
+  .mm-cart-page .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: .9rem;
+    margin-bottom: 16px;
+  }
+
+  .mm-cart-page .summary-row span:last-child {
+    text-align: right;
+  }
+
+  .mm-cart-page .summary-savings {
+    color: #497354;
+    font-size: .85rem;
+  }
+
+  .mm-cart-page .summary-divider {
+    border: 0;
+    border-top: 1px solid var(--cart-border);
+    margin: 20px 0;
+  }
+
+  .mm-cart-page .summary-row.total {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--cart-accent);
+  }
+
+  .mm-cart-page .cart-summary-note {
+    font-size: .75rem;
+    line-height: 1.6;
+    color: var(--cart-muted);
+    margin: 16px 0 22px;
+  }
+
+  .mm-cart-page .cart-checkout {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .mm-cart-page .cart-checkout[aria-disabled="true"] {
+    opacity: .45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .mm-cart-page .cart-continue {
+    display: inline-block;
+    color: var(--cart-accent);
+    font-size: .85rem;
+    text-decoration: underline;
+    margin-top: 24px;
+  }
+
+  /* EMPTY STATE */
+
+  .mm-cart-page .cart-page-empty {
+    text-align: center;
+    max-width: 460px;
+    margin: 24px auto;
+    padding: 48px 20px;
+  }
+
+  .mm-cart-page .cart-empty-icon {
+    width: 68px;
+    height: 68px;
+    color: var(--cart-accent);
+    margin-bottom: 20px;
+    stroke-width: 1;
+  }
+
+  .mm-cart-page .cart-page-empty h2 {
+    margin-bottom: 12px;
+  }
+
+  .mm-cart-page .cart-page-empty p {
+    color: var(--cart-muted);
+    margin-bottom: 24px;
+    font-size: .9rem;
+  }
+
+  .mm-cart-page [hidden] {
+    display: none !important;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1023px) {
+
+    .mm-cart-page .cart-page-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .mm-cart-page .cart-page-summary {
+      width: 100%;
+      max-width: 480px;
+      justify-self: end;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+
+    .mm-cart-page .cart-page-subtitle {
+      margin-bottom: 24px;
+    }
+
+    .mm-cart-page .cart-table,
+    .mm-cart-page .cart-table tbody {
+      display: block;
+      width: 100%;
+    }
+
+    .mm-cart-page .cart-table thead {
+      display: none;
+    }
+
+    .mm-cart-page .cart-table tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--cart-border);
+    }
+
+    .mm-cart-page .cart-table td {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+
+    .mm-cart-page .cart-product-cell {
+      grid-column: 1 / -1;
+    }
+
+    .mm-cart-page .cart-product {
+      gap: 14px;
+    }
+
+    .mm-cart-page .cart-product-image {
+      width: 76px;
+      height: 94px;
+    }
+
+    .mm-cart-page .cart-quantity-cell {
+      padding-left: 90px !important;
+    }
+
+    .mm-cart-page .cart-line-total {
+      align-self: center;
+    }
+
+    .mm-cart-page .cart-page-summary {
+      max-width: none;
+      padding: 22px;
+    }
+  }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="section-padding mm-cart-page" id="mmCartPage" data-static-root="{{ url_for('static', filename='') }}"
+  data-product-url="{{ url_for('products.details', slug='__slug__') }}">
+
+  <div class="container">
+
+    <h1 class="page-title text-center">
+      Your Shopping Bag
+    </h1>
+
+    <p class="cart-page-subtitle" id="mmPageCartCount" aria-live="polite">
+      {{ cart.cart_count }}
+      {{ 'item' if cart.cart_count == 1 else 'items' }}
+      in your shopping bag
+    </p>
+
+    <!-- EMPTY CART STATE -->
+
+    <div class="cart-page-empty" id="mmPageCartEmpty" {% if not cart.is_empty %}hidden{% endif %}>
+
+      <i data-lucide="shopping-bag" class="cart-empty-icon"></i>
+
+      <h2>Your bag is empty</h2>
+
+      <p>
+        Discover beautiful little things
+        to make every day feel special.
+      </p>
+
+      <a href="{{ url_for('products.listing') }}" class="btn-primary">
+        Continue Shopping
+      </a>
+
+    </div>
+
+    <!-- SHOPPING CART LAYOUT -->
+
+    <div class="cart-page-layout" id="mmPageCartLayout" {% if cart.is_empty %}hidden{% endif %}>
+
+      <!-- PRODUCT ITEMS -->
+
+      <div class="cart-page-items">
+
+        <table class="cart-table">
+
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+
+          <tbody id="mmPageCartItems">
+
+            {% for item in cart['items'] %}
+
+            <tr>
+
+              <td class="cart-product-cell">
+
+                <div class="cart-product">
+
+                  {% if item.image_path %}
+
+                  <img src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.name }}"
+                    class="cart-product-image">
+
+                  {% elif item.image %}
+
+                  <img src="{{ url_for('static', filename='images/products/' ~ item.image) }}" alt="{{ item.name }}"
+                    class="cart-product-image">
+
+                  {% else %}
+
+                  <div class="cart-product-image"></div>
+
+                  {% endif %}
+
+                  <div class="cart-product-info">
+
+                    {% if item.slug %}
+
+                    <a href="{{ url_for('products.details', slug=item.slug) }}" class="cart-product-name">
+                      {{ item.name }}
+                    </a>
+
+                    {% else %}
+
+                    <span class="cart-product-name">
+                      {{ item.name }}
+                    </span>
+
+                    {% endif %}
+
+                    <span class="cart-unit-price">
+                      {% if item.price is not none %}
+                      ₹{{ item.price }}
+                      {% else %}
+                      Unavailable
+                      {% endif %}
+                    </span>
+
+                    {% if item.original_price
+                    and item.price is not none
+                    and item.original_price > item.price %}
+
+                    <span class="cart-original-price">
+                      ₹{{ item.original_price }}
+                    </span>
+
+                    {% endif %}
+
+                    {% if item.availability_message %}
+
+                    <p class="cart-warning">
+                      {{ item.availability_message }}
+                    </p>
+
+                    {% endif %}
+
+                  </div>
+
+                </div>
+
+              </td>
+
+              <td class="cart-quantity-cell">
+
+                <div class="cart-quantity">
+
+                  <button type="button" data-mm-cart-action="decrease" data-product-id="{{ item.product_id }}"
+                    aria-label="Decrease quantity: {{ item.name }}" {% if item.quantity <=1 %}disabled{% endif %}>
+                    −
+                  </button>
+
+                  <span class="cart-quantity-value">
+                    {{ item.quantity }}
+                  </span>
+
+                  <button type="button" data-mm-cart-action="increase" data-product-id="{{ item.product_id }}"
+                    aria-label="Increase quantity: {{ item.name }}" {% if not item.in_stock or item.quantity>=
+                    item.max_quantity %}
+                    disabled
+                    {% endif %}>
+                    +
+                  </button>
+
+                </div>
+
+                <button type="button" class="cart-remove" data-mm-cart-action="remove"
+                  data-product-id="{{ item.product_id }}" aria-label="Remove {{ item.name }}">
+                  Remove
+                </button>
+
+              </td>
+
+              <td class="cart-line-total">
+
+                {% if item.line_total is not none %}
+                ₹{{ item.line_total }}
+                {% else %}
+                —
+                {% endif %}
+
+              </td>
+
+            </tr>
+
+            {% endfor %}
+
+          </tbody>
+
+        </table>
+
+        <a href="{{ url_for('products.listing') }}" class="cart-continue">
+          ← Continue Shopping
+        </a>
+
+      </div>
+
+      <!-- ORDER SUMMARY -->
+
+      <aside class="cart-page-summary">
+
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+
+          <span>Subtotal</span>
+
+          <span id="mmPageSubtotal">
+            ₹{{ cart.subtotal }}
+          </span>
+
+        </div>
+
+        <div class="summary-row summary-savings" id="mmPageSavingsRow" {% if not cart.total_savings %}hidden{% endif %}>
+
+          <span>You Save</span>
+
+          <span id="mmPageSavings">
+            ₹{{ cart.total_savings }}
+          </span>
+
+        </div>
+
+        <div class="summary-row">
+
+          <span>Shipping</span>
+
+          <span>At checkout</span>
+
+        </div>
+
+        <hr class="summary-divider">
+
+        <div class="summary-row total">
+
+          <span>Estimated Total</span>
+
+          <span id="mmPageTotal">
+            ₹{{ cart.subtotal }}
+          </span>
+
+        </div>
+
+        <p class="cart-summary-note">
+          Shipping, applicable taxes and discounts
+          will be finalized at checkout.
+        </p>
+
+        <p class="cart-warning" id="mmPageCartWarning" role="status" {% if cart.is_valid %}hidden{% endif %}>
+
+          Please resolve unavailable items
+          before proceeding to checkout.
+
+        </p>
+
+        <a id="mmPageCheckout" class="btn-primary btn-full cart-checkout"
+          data-checkout-url="{{ url_for('checkout.index') }}" aria-disabled="{{ 'false' if cart.is_valid else 'true' }}"
+          {% if cart.is_valid %} href="{{ url_for('checkout.index') }}" {% else %} tabindex="-1" {% endif %}>
+
+          Proceed to Checkout
+
+        </a>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+  (() => {
+    'use strict';
+
+    const page = document.getElementById('mmCartPage');
+
+    if (!page) return;
+
+    const itemsList = document.getElementById('mmPageCartItems');
+    const layout = document.getElementById('mmPageCartLayout');
+    const empty = document.getElementById('mmPageCartEmpty');
+    const count = document.getElementById('mmPageCartCount');
+    const subtotal = document.getElementById('mmPageSubtotal');
+    const total = document.getElementById('mmPageTotal');
+    const savings = document.getElementById('mmPageSavings');
+    const savingsRow = document.getElementById('mmPageSavingsRow');
+    const warning = document.getElementById('mmPageCartWarning');
+    const checkout = document.getElementById('mmPageCheckout');
+
+    const staticRoot = page.dataset.staticRoot;
+
+    const productURLTemplate = page.dataset.productUrl;
+
+    // ==========================================
+    // CURRENCY FORMATTER
+    // ==========================================
+
+    function money(value) {
+
+      if (value == null) return '—';
+
+      const amount = Number(value);
+
+      if (!Number.isFinite(amount)) return '—';
+
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      }).format(amount);
+    }
+
+    // ==========================================
+    // SAFE DOM CREATION
+    // ==========================================
+
+    function element(tag, className, text) {
+
+      const node = document.createElement(tag);
+
+      if (className) node.className = className;
+
+      if (text != null) node.textContent = text;
+
+      return node;
+    }
+
+    // ==========================================
+    // IMAGE URL
+    // ==========================================
+
+    function imageURL(item) {
+
+      const path = item.image_path ||
+        (item.image ? `images/products/${item.image}` : '');
+
+      if (!path) return null;
+
+      return staticRoot + String(path)
+        .replace(/^\/+/, '')
+        .replace(/^static\//, '')
+        .split('/')
+        .map(encodeURIComponent)
+        .join('/');
+    }
+
+    // ==========================================
+    // QUANTITY AND REMOVE BUTTONS
+    // ==========================================
+
+    function control(text, action, item, disabled = false) {
+
+      const button = element('button', '', text);
+
+      button.type = 'button';
+      button.dataset.mmCartAction = action;
+      button.dataset.productId = item.product_id ?? item.id;
+      button.disabled = disabled;
+
+      const labels = {
+        increase: 'Increase quantity',
+        decrease: 'Decrease quantity',
+        remove: 'Remove'
+      };
+
+      button.setAttribute(
+        'aria-label',
+        `${labels[action]}: ${item.name}`
+      );
+
+      return button;
+    }
+
+    // ==========================================
+    // RENDER CART PRODUCT ROW
+    // ==========================================
+
+    function renderItem(item) {
+
+      const row = element('tr');
+
+      const productCell = element(
+        'td',
+        'cart-product-cell'
+      );
+
+      const product = element('div', 'cart-product');
+
+      const src = imageURL(item);
+
+      if (src) {
+
+        const image = element(
+          'img',
+          'cart-product-image'
+        );
+
+        image.src = src;
+        image.alt = item.name;
+        image.loading = 'lazy';
+
+        image.addEventListener('error', () => {
+
+          image.replaceWith(
+            element('div', 'cart-product-image')
+          );
+
+        }, { once: true });
+
+        product.append(image);
+
+      } else {
+
+        product.append(
+          element('div', 'cart-product-image')
+        );
+      }
+
+      const info = element('div', 'cart-product-info');
+
+      const name = element(
+        item.slug ? 'a' : 'span',
+        'cart-product-name',
+        item.name
+      );
+
+      if (item.slug) {
+
+        name.href = productURLTemplate.replace(
+          '__slug__',
+          encodeURIComponent(item.slug)
+        );
+      }
+
+      const price = element(
+        'span',
+        'cart-unit-price',
+        item.price == null
+          ? 'Unavailable'
+          : money(item.price)
+      );
+
+      info.append(name, price);
+
+      if (
+        item.price != null &&
+        Number(item.original_price) > Number(item.price)
+      ) {
+
+        info.append(
+          element(
+            'span',
+            'cart-original-price',
+            money(item.original_price)
+          )
+        );
+      }
+
+      if (item.availability_message) {
+
+        info.append(
+          element(
+            'p',
+            'cart-warning',
+            item.availability_message
+          )
+        );
+      }
+
+      product.append(info);
+      productCell.append(product);
+
+      // Quantity controls
+
+      const quantityCell = element(
+        'td',
+        'cart-quantity-cell'
+      );
+
+      const quantityBox = element(
+        'div',
+        'cart-quantity'
+      );
+
+      const quantity = Number(item.quantity);
+
+      const minus = control(
+        '−',
+        'decrease',
+        item,
+        quantity <= 1
+      );
+
+      const quantityLabel = element(
+        'span',
+        'cart-quantity-value',
+        quantity
+      );
+
+      const plus = control(
+        '+',
+        'increase',
+        item,
+        !item.in_stock ||
+        quantity >= Number(item.max_quantity)
+      );
+
+      quantityBox.append(
+        minus,
+        quantityLabel,
+        plus
+      );
+
+      const remove = control(
+        'Remove',
+        'remove',
+        item
+      );
+
+      remove.className = 'cart-remove';
+
+      quantityCell.append(quantityBox, remove);
+
+      const lineTotal = element(
+        'td',
+        'cart-line-total',
+        money(item.line_total)
+      );
+
+      row.append(
+        productCell,
+        quantityCell,
+        lineTotal
+      );
+
+      return row;
+    }
+
+    // ==========================================
+    // SYNCHRONIZE WITH GLOBAL CART CONTROLLER
+    // ==========================================
+
+    function renderCart(cart) {
+
+      if (!cart) return;
+
+      const items = Array.isArray(cart.items)
+        ? cart.items
+        : [];
+
+      const quantity = Number(cart.cart_count || 0);
+
+      count.textContent =
+        `${quantity} ${quantity === 1 ? 'item' : 'items'} in your shopping bag`;
+
+      itemsList.replaceChildren();
+
+      for (const item of items) {
+
+        itemsList.append(renderItem(item));
+      }
+
+      layout.hidden = items.length === 0;
+      empty.hidden = items.length > 0;
+
+      subtotal.textContent = money(cart.subtotal);
+      total.textContent = money(cart.subtotal);
+      savings.textContent = money(cart.total_savings);
+
+      savingsRow.hidden =
+        Number(cart.total_savings || 0) <= 0;
+
+      const valid = Boolean(cart.is_valid);
+
+      warning.hidden = valid || items.length === 0;
+
+      checkout.setAttribute(
+        'aria-disabled',
+        String(!valid)
+      );
+
+      if (valid) {
+
+        checkout.href = checkout.dataset.checkoutUrl;
+        checkout.removeAttribute('tabindex');
+
+      } else {
+
+        checkout.removeAttribute('href');
+        checkout.setAttribute('tabindex', '-1');
+      }
+    }
+
+    // Existing cart.js dispatches this event after
+    // loading or updating the shopping cart.
+
+    document.addEventListener(
+      'maisonmuse:cart-updated',
+      event => renderCart(event.detail)
+    );
+
+  })();
+</script>
+
+{% endblock %}

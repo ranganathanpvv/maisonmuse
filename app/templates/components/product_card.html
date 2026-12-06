@@ -1,0 +1,34 @@
+<div class="product-card" data-product-id="{{ product.id }}">
+  <div class="product-card-image-wrapper">
+    {% if product.is_new_arrival %}
+      <span class="product-badge badge-new">New</span>
+    {% elif product.is_bestseller %}
+      <span class="product-badge badge-bestseller">Bestseller</span>
+    {% endif %}
+
+    <button class="wishlist-btn" aria-label="Add to Wishlist" data-id="{{ product.id }}">
+      <i data-lucide="heart"></i>
+    </button>
+
+    <a href="{{ url_for('products.details', slug=product.slug) }}">
+      <img src="{{ url_for('static', filename='images/products/' ~ product.images[0]) }}" alt="{{ product.name }}" class="primary-img" loading="lazy">
+      {% if product.images|length > 1 %}
+        <img src="{{ url_for('static', filename='images/products/' ~ product.images[1]) }}" alt="{{ product.name }}" class="secondary-img" loading="lazy">
+      {% endif %}
+    </a>
+
+    <button class="quick-add-btn" data-id="{{ product.id }}">Quick Add</button>
+  </div>
+
+  <div class="product-card-info">
+    <h3 class="product-title">
+      <a href="{{ url_for('products.details', slug=product.slug) }}">{{ product.name }}</a>
+    </h3>
+    <div class="product-price">
+      <span class="current-price">₹{{ product.price }}</span>
+      {% if product.original_price and product.original_price > product.price %}
+        <span class="original-price">₹{{ product.original_price }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>

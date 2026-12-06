@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Maison Muse | Modern Korean & European Luxury Accessories{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section / Carousel -->
+<section class="hero-section">
+  <div class="hero-banner">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">The Little Details.<br><em>The Lasting Impression.</em></h1>
+        <p class="hero-subtitle">Curated modern Korean & European luxury accessories crafted for everyday elegance.</p>
+        <a href="{{ url_for('products.listing') }}" class="btn-primary hero-btn">Shop Now <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="hero-image-wrapper">
+        <img src="{{ url_for('static', filename='images/banners/hero-main.webp') }}" alt="Maison Muse Luxury Collection" class="hero-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Shop by Category -->
+<section class="section-padding category-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Shop by Category</h2>
+    </div>
+    <div class="category-grid">
+      {% for category in categories %}
+        {% include 'components/category_card.html' %}
+      {% else %}
+        <p class="section-subtitle text-center" style="grid-column: 1 / -1;">No categories are available at the moment.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals Banner & Grid -->
+<section class="section-padding new-arrivals-section">
+  <div class="container">
+    <div class="editorial-row">
+      <div class="editorial-text">
+        <h2 class="section-title">New Arrivals</h2>
+        <p class="section-subtitle">Fresh styles you'll love.</p>
+        <a href="{{ url_for('products.listing', new_arrivals='true', sort='newest') }}" class="btn-link">Explore Now <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="editorial-banner-img">
+        <img src="{{ url_for('static', filename='images/banners/new-arrivals.webp') }}" alt="New Arrivals Collection">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bestsellers Grid -->
+<section class="section-padding bestsellers-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2 class="section-title">Bestsellers</h2>
+    </div>
+    <div class="product-grid">
+      {% for product in bestsellers %}
+        {% include 'components/product_card.html' %}
+      {% else %}
+        <p class="section-subtitle text-center" style="grid-column: 1 / -1;">Our bestsellers will be available soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Editorial Promo Banner: The Korean Edit -->
+<section class="section-padding Korean-edit-section">
+  <div class="container">
+    <div class="korean-edit-card">
+      <div class="korean-edit-content">
+        <h2 class="korean-edit-title">The Korean Edit</h2>
+        <p class="korean-edit-subtitle">A curated collection of chic, everyday accessories.</p>
+        <a href="{{ url_for('products.listing', collection='korean-edit') }}" class="btn-primary">Shop Collection &rarr;</a>
+      </div>
+      <div class="korean-edit-image">
+        <img src="{{ url_for('static', filename='images/banners/korean-edit.webp') }}" alt="The Korean Edit">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Section -->
+<section class="trust-section">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <i data-lucide="truck" class="trust-icon"></i>
+      <span class="trust-title">Fast Shipping</span>
+    </div>
+    <div class="trust-item">
+      <i data-lucide="shield-check" class="trust-icon"></i>
+      <span class="trust-title">Secure Payment</span>
+    </div>
+    <div class="trust-item">
+      <i data-lucide="rotate-ccw" class="trust-icon"></i>
+      <span class="trust-title">Easy Returns</span>
+    </div>
+    <div class="trust-item">
+      <i data-lucide="headphones" class="trust-icon"></i>
+      <span class="trust-title">Customer Support</span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/product.js') }}"></script>
+{% endblock %}

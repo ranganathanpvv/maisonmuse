@@ -1,0 +1,309 @@
+@media (max-width: 1023px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+  }
+
+  .mobile-menu-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+  }
+  
+  .header-actions {
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .announcement-bar {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+    letter-spacing: 0.14em;
+  }
+
+  .brand-tagline {
+    font-size: 0.5rem;
+  }
+
+  .header-actions .action-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Mobile Navigation Drawer & Overlay */
+.mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(41, 32, 32, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80%;
+  max-width: 320px;
+  height: 100vh;
+  background: var(--ivory);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-hover);
+}
+
+.mobile-nav-drawer.active {
+  transform: translateX(0);
+}
+
+.mobile-nav-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-nav-header .brand-name {
+  font-size: 1.15rem;
+  color: var(--rose-brown);
+}
+
+.mobile-nav-close {
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav-links {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.mobile-nav-links ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobile-nav-link {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+}
+
+.mobile-nav-link.highlight {
+  color: var(--rose-brown);
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   MAISON MUSE - RESPONSIVE HEADER REFINEMENT
+   ================================================== */
+
+/* Tablet Header */
+
+@media (max-width: 1023px) {
+
+  .site-header .header-main {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 12px;
+  }
+
+  .site-header .brand-logo-container {
+    min-width: 0;
+  }
+
+  .site-header .header-actions {
+    flex-shrink: 0;
+  }
+
+}
+
+/* Mobile Header */
+
+@media (max-width: 767px) {
+
+  :root {
+    --header-scroll-offset: 100px;
+  }
+
+  .site-header .announcement-bar {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  .site-header .announcement-content {
+    gap: 5px;
+  }
+
+  .site-header .announcement-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  .site-header .header-main {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+
+  /* Brand Logo */
+
+  .site-header .brand-logo {
+    gap: 2px;
+  }
+
+  .site-header .brand-logo .bow-icon {
+    width: 26px;
+    height: 16px;
+    margin-bottom: 0;
+  }
+
+  .site-header .brand-logo .brand-name {
+    font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .site-header .brand-logo .brand-tagline {
+    font-size: 0.45rem;
+    letter-spacing: 0.25em;
+    margin-top: 1px;
+  }
+
+  /* Mobile Menu */
+
+  .site-header .mobile-menu-btn {
+    flex-shrink: 0;
+    width: 36px;
+    height: 44px;
+  }
+
+  .site-header .mobile-menu-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Header Action Icons */
+
+  .site-header .header-actions {
+    gap: 4px;
+  }
+
+  .site-header .header-actions .action-btn {
+    width: 30px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .site-header .header-actions .action-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Wishlist and Cart Counters */
+
+  .site-header .header-actions .badge {
+    width: 14px;
+    height: 14px;
+    font-size: 0.55rem;
+    top: 3px;
+    right: 0;
+  }
+
+  /* Search Dropdown */
+
+  .site-header .header-search-bar {
+    padding: 10px 0;
+  }
+
+  .site-header .search-inner {
+    gap: 8px;
+  }
+
+  .site-header .search-inner input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  /* Mobile Drawer */
+
+  .mobile-nav-drawer {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .mobile-nav-links {
+    flex: 1;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 374px) {
+
+  .site-header .header-main {
+    gap: 4px;
+  }
+
+  .site-header .brand-logo .brand-name {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+
+  .site-header .brand-logo .brand-tagline {
+    font-size: 0.4rem;
+  }
+
+  .site-header .header-actions {
+    gap: 2px;
+  }
+
+  .site-header .header-actions .action-btn {
+    width: 28px;
+  }
+
+  .site-header .mobile-menu-btn {
+    width: 28px;
+  }
+
+}

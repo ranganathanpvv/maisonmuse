@@ -1,0 +1,88 @@
+<header class="site-header">
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-content">
+      <i data-lucide="truck" class="announcement-icon"></i>
+      <span>Free Shipping on Orders Above ₹999</span>
+    </div>
+  </div>
+
+  <!-- Main Header Bar -->
+  <div class="header-main container">
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <!-- Brand Logo -->
+    <div class="brand-logo-container">
+      <a href="{{ url_for('main.index') }}" class="brand-logo">
+        <svg class="bow-icon" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 32C45 25 30 10 15 15C5 18 2 30 12 38C22 46 42 36 50 32Z" stroke="currentColor" stroke-width="3" fill="none"/>
+          <path d="M50 32C55 25 70 10 85 15C95 18 98 30 88 38C78 46 58 36 50 32Z" stroke="currentColor" stroke-width="3" fill="none"/>
+          <circle cx="50" cy="32" r="4" fill="currentColor"/>
+          <path d="M47 35C42 43 35 52 28 55" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M53 35C58 43 65 52 72 55" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">MAISON MUSE</span>
+        <span class="brand-tagline">ACCESSORIES</span>
+      </a>
+    </div>
+
+    <!-- Desktop Navigation Links -->
+    {% include 'components/navbar.html' %}
+
+    <!-- Action Icons -->
+    <div class="header-actions">
+      <button class="action-btn" id="searchToggleBtn" type="button" aria-label="Search" aria-controls="headerSearchBar" aria-expanded="false">
+        <i data-lucide="search"></i>
+      </button>
+      <a href="{{ url_for('account.wishlist') }}" class="action-btn" aria-label="Wishlist">
+        <i data-lucide="heart"></i>
+        <span class="badge wishlist-badge" id="wishlistCount">0</span>
+      </a>
+      <a href="{{ url_for('account.login') }}" class="action-btn" aria-label="Account">
+        <i data-lucide="user"></i>
+      </a>
+      <button class="action-btn cart-toggle-btn" id="cartToggleBtn" aria-label="Shopping Cart">
+        <i data-lucide="shopping-bag"></i>
+        <span class="badge cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar Slide Down -->
+  <div class="header-search-bar" id="headerSearchBar">
+    <form class="container search-inner" action="{{ url_for('products.search') }}" method="get" role="search" aria-label="Product search">
+      <button type="submit" class="action-btn" aria-label="Submit search" title="Search products" style="flex-shrink: 0;">
+        <i data-lucide="search" class="search-input-icon"></i>
+      </button>
+      <input type="search" name="q" placeholder="Search earrings, necklaces, rings..." id="searchInput" aria-label="Search products" autocomplete="off" maxlength="100" required style="min-width: 0;" value="{{ request.args.get('q', request.args.get('search', '')) }}">
+      <button type="button" class="close-search-btn" id="closeSearchBtn" aria-label="Close Search" style="flex-shrink: 0;">
+        <i data-lucide="x"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Mobile Navigation Overlay & Drawer -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation Drawer">
+    <div class="mobile-nav-header">
+      <span class="brand-name">MAISON MUSE</span>
+      <button class="mobile-nav-close" id="closeMobileNavBtn" aria-label="Close Mobile Navigation Menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <ul>
+        <li><a href="{{ url_for('products.listing', category='new-arrivals') }}" class="mobile-nav-link highlight">New Arrivals</a></li>
+        <li><a href="{{ url_for('products.listing', category='earrings') }}" class="mobile-nav-link">Earrings</a></li>
+        <li><a href="{{ url_for('products.listing', category='necklaces') }}" class="mobile-nav-link">Necklaces</a></li>
+        <li><a href="{{ url_for('products.listing', category='rings') }}" class="mobile-nav-link">Rings</a></li>
+        <li><a href="{{ url_for('products.listing', category='bracelets') }}" class="mobile-nav-link">Bracelets</a></li>
+        <li><a href="{{ url_for('products.listing', category='hair-accessories') }}" class="mobile-nav-link">Hair Accessories</a></li>
+        <li><a href="{{ url_for('products.listing', category='collections') }}" class="mobile-nav-link">Collections</a></li>
+      </ul>
+    </nav>
+  </aside>
+</header>

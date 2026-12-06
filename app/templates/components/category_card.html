@@ -1,0 +1,6 @@
+<a href="{{ url_for('products.listing', category=category.slug) }}" class="category-card">
+  <div class="category-img-wrapper">
+    <img src="{{ url_for('static', filename='images/categories/' ~ category.image) }}" alt="{{ category.name }}" loading="lazy">
+  </div>
+  <span class="category-title">{{ category.name }}</span>
+</a>

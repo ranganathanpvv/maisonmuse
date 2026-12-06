@@ -1,0 +1,57 @@
+<footer class="site-footer">
+  <div class="container footer-content">
+    <!-- Brand Info -->
+    <div class="footer-col footer-brand">
+      <a href="{{ url_for('main.index') }}" class="footer-logo">MAISON MUSE</a>
+      <p class="footer-tagline">Modern Korean & European luxury accessories. The Little Details. The Lasting Impression.</p>
+      <div class="footer-socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+        <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><i data-lucide="pin"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Shop</h4>
+      <ul class="footer-links">
+        <li><a href="{{ url_for('products.listing', category='new-arrivals') }}">New Arrivals</a></li>
+        <li><a href="{{ url_for('products.listing', category='earrings') }}">Earrings</a></li>
+        <li><a href="{{ url_for('products.listing', category='necklaces') }}">Necklaces</a></li>
+        <li><a href="{{ url_for('products.listing', category='rings') }}">Rings</a></li>
+        <li><a href="{{ url_for('products.listing', category='bracelets') }}">Bracelets</a></li>
+      </ul>
+    </div>
+
+    <!-- Customer Care -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Customer Care</h4>
+      <ul class="footer-links">
+        <li><a href="{{ url_for('main.index') }}#contact">Contact Us</a></li>
+        <li><a href="{{ url_for('main.index') }}#shipping">Shipping & Delivery</a></li>
+        <li><a href="{{ url_for('main.index') }}#returns">Easy Returns</a></li>
+        <li><a href="{{ url_for('main.index') }}#faqs">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter Signup -->
+    <div class="footer-col footer-newsletter">
+      <h4 class="footer-heading">Stay Connected</h4>
+      <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+      <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit" class="newsletter-btn"><i data-lucide="arrow-right"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; {{ 2026 }} Maison Muse Accessories. All rights reserved.</p>
+      <div class="footer-policies">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
